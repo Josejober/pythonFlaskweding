@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Venue</th>
+        <th>Date</th>
+        <th>Guests</th>
+        <th>Status</th>
+    </tr>
+
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.venue.name }}</td>
+        <td>{{ b.date }}</td>
+        <td>{{ b.guests }}</td>
+        <td>
+            {% if b.status == 'Approved' %}
+                <span class="badge bg-success">{{ b.status }}</span>
+            {% elif b.status == 'Pending' %}
+                <span class="badge bg-warning">{{ b.status }}</span>
+            {% else %}
+                <span class="badge bg-danger">{{ b.status }}</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

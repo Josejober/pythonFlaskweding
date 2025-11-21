@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Venues{% endblock %}
+
+{% block content %}
+<h2>Wedding Venues</h2>
+
+<div class="row">
+    {% for venue in venues %}
+    <div class="col-md-4 mb-4">
+        <div class="card p-3 shadow-sm">
+            <h4>{{ venue.name }}</h4>
+            <p>{{ venue.location }}</p>
+            <p><strong>₱{{ venue.price }}</strong></p>
+            <a href="{{ url_for('venue_detail', venue_id=venue.id) }}" class="btn btn-outline-primary">View</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

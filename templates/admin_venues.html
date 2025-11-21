@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Manage Venues{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <h2 class="mb-4 text-center fw-bold">Manage Venues</h2>
+
+    <!-- Add Venue Form -->
+    <div class="card shadow-lg p-4 mb-5 rounded-4">
+        <h4 class="mb-3">Add New Venue</h4>
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control", placeholder="Venue Name") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.location.label(class="form-label") }}
+                {{ form.location(class="form-control", placeholder="Location") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.capacity.label(class="form-label") }}
+                {{ form.capacity(class="form-control", placeholder="Capacity") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.price.label(class="form-label") }}
+                {{ form.price(class="form-control", placeholder="Price") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control", placeholder="Description", rows="3") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.image.label(class="form-label") }}
+                {{ form.image(class="form-control") }}
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2">Add Venue</button>
+        </form>
+    </div>
+
+    <!-- Existing Venues -->
+    <h3 class="mb-3">Existing Venues</h3>
+    <div class="row g-4">
+        {% for venue in venues %}
+        <div class="col-md-4">
+            <div class="card shadow-sm rounded-4 h-100">
+                {% if venue.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ venue.image) }}" class="card-img-top" style="height:200px; object-fit:cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ venue.name }}</h5>
+                    <p class="card-text"><strong>Location:</strong> {{ venue.location }}</p>
+                    <p class="card-text"><strong>Capacity:</strong> {{ venue.capacity }}</p>
+                    <p class="card-text"><strong>Price:</strong> ₱{{ venue.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

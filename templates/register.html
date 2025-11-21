@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg p-4 rounded-4" style="width: 100%; max-width: 450px;">
+
+        <h2 class="text-center mb-4 fw-bold">Create Account</h2>
+        <p class="text-center text-muted mb-4">Fill in the details to register</p>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control", placeholder="Your username") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="you@example.com") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control", placeholder="Enter password") }}
+            </div>
+
+            <div class="mb-3">
+                {{ form.confirm.label(class="form-label") }}
+                {{ form.confirm(class="form-control", placeholder="Confirm password") }}
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2">Register</button>
+        </form>
+
+        <p class="text-center mt-3 text-muted">
+            Already have an account? 
+            <a href="{{ url_for('login') }}" class="text-decoration-none">Login here</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}

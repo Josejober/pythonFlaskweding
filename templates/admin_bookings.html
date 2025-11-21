@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Manage Bookings{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <h2 class="mb-4 text-center fw-bold">Manage Bookings</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th>Guests</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.id }}</td>
+                    <td>{{ b.user.username }}</td>
+                    <td>{{ b.venue.name }}</td>
+                    <td>{{ b.date.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ b.guests }}</td>
+                    <td>
+                        {% if b.status == 'Approved' %}
+                            <span class="badge bg-success">{{ b.status }}</span>
+                        {% elif b.status == 'Pending' %}
+                            <span class="badge bg-warning text-dark">{{ b.status }}</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ b.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            <form method="POST" action="{{ url_for('set_booking_status', booking_id=b.id, status='Approved') }}">
+                                <button class="btn btn-success btn-sm w-100">Approve</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('set_booking_status', booking_id=b.id, status='Rejected') }}">
+                                <button class="btn btn-danger btn-sm w-100">Reject</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

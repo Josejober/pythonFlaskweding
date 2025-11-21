@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4 text-center fw-bold">Admin Dashboard</h2>
+    <p class="text-center text-muted mb-5">Manage venues and bookings from here.</p>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+            <a href="{{ url_for('admin_venues') }}" class="text-decoration-none">
+                <div class="card shadow-sm rounded-4 p-4 text-center h-100 hover-card">
+                    <h4 class="fw-bold mb-2">Manage Venues</h4>
+                    <p class="text-muted">Add, edit, or delete wedding venues</p>
+                    <i class="bi bi-building fs-1 text-primary"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="{{ url_for('admin_bookings') }}" class="text-decoration-none">
+                <div class="card shadow-sm rounded-4 p-4 text-center h-100 hover-card">
+                    <h4 class="fw-bold mb-2">Manage Bookings</h4>
+                    <p class="text-muted">Approve or reject user bookings</p>
+                    <i class="bi bi-card-checklist fs-1 text-success"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
